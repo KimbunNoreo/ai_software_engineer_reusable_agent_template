@@ -29,6 +29,7 @@ class RegistryClient:
             config: Registry configuration
         """
         self.config = config or {}
+        config = self.config
         self.registry_url = config.get("url", "http://localhost:8080/registry")
         self.heartbeat_interval = config.get("heartbeat_interval", 30)
         self.timeout = config.get("timeout", 10)

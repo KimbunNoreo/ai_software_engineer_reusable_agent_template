@@ -6,7 +6,11 @@ Configuration is loaded from agent.yaml as the single source of truth.
 """
 
 import os
-import yaml
+import json
+try:
+    import yaml  # type: ignore[import-untyped]
+except ModuleNotFoundError:  # pragma: no cover - exercised when PyYAML is absent
+    yaml = None
 from typing import Dict, Any, Optional, List, Union
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -221,7 +225,10 @@ class AgentConfig:
             raise FileNotFoundError(f"Configuration file not found: {path}")
 
         with open(path, 'r', encoding='utf-8') as f:
-            data = yaml.safe_load(f)
+             if yaml is not None:
+                data = yaml.safe_load(f)
+             else:
+                data = json.load(f)
 
         if not data:
             raise ValueError(f"Empty configuration file: {path}")
@@ -248,7 +255,7 @@ class AgentConfig:
                 capabilities=AgentCapabilities(**data.get("capabilities", {})),
                 permissions=AgentPermissions(**data.get("permissions", {})),
                 controllers=AgentControllers(**data.get("controllers", {})),
-                reasoning=AgentReasoning(**data.get("reasoning", {})),
+                reasoning=AgentReasoning(**{**data.get("reasoning", {}), "strategy": ReasoningStrategy(data.get("reasoning", {}).get("strategy", ReasoningStrategy.REACT))}),
                 skills=AgentSkills(**data.get("skills", {})),
                 actions=AgentActions(**data.get("actions", {})),
                 validators=AgentValidators(**data.get("validators", {})),
@@ -327,7 +334,10 @@ class AgentConfig:
         """
         path = Path(path)
         with open(path, 'w', encoding='utf-8') as f:
-            yaml.dump(self.to_dict(), f, default_flow_style=False)
+            if yaml is not None:
+                yaml.dump(self.to_dict(), f, default_flow_style=False)
+            else:
+                json.dump(self.to_dict(), f, indent=2)
 
     def merge(self, other: "AgentConfig") -> "AgentConfig":
         """

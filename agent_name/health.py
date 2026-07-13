@@ -28,6 +28,7 @@ class HealthChecker:
             config: Health checker configuration
         """
         self.config = config or {}
+        config = self.config
         self._status = HealthStatus.UNKNOWN
         self._checks: Dict[str, Callable] = {}
         self._last_check: Optional[datetime] = None

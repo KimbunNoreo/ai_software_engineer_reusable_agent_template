@@ -9,14 +9,10 @@ from .base import BaseSkill
 from .analysis import AnalysisSkill
 from .reasoning import ReasoningSkill
 from .validation import ValidationSkill
-from .execution import ExecutionSkill
-from .communication import CommunicationSkill
 
 __all__ = [
     "BaseSkill",
     "AnalysisSkill",
     "ReasoningSkill",
     "ValidationSkill",
-    "ExecutionSkill",
-    "CommunicationSkill",
 ]

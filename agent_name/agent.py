@@ -7,6 +7,7 @@ The agent follows the Single Responsibility Principle by delegating to component
 
 import logging
 import uuid
+from dataclasses import asdict
 from typing import Optional, Dict, Any, List, Union, Type
 from datetime import datetime
 from pathlib import Path
@@ -164,13 +165,13 @@ class BaseAgent:
         """Initialize memory manager."""
         if self._config.memory.enabled:
             from .memory import MemoryManager
-            self._components["memory"] = MemoryManager(self._config.memory)
+            self._components["memory"] = MemoryManager(asdict(self._config.memory))
 
     def _initialize_state(self) -> None:
         """Initialize state manager."""
         if self._config.state.persistent:
             from .state import StateManager
-            self._components["state"] = StateManager(self._config.state)
+            self._components["state"] = StateManager(asdict(self._config.state))
 
     def _initialize_hooks(self) -> None:
         """Initialize hook manager."""
@@ -429,7 +430,7 @@ class Agent(BaseAgent):
     def _initialize_reasoning(self) -> None:
         """Initialize the reasoning engine with default implementation."""
         from .reasoning import ReactReasoning
-        self._components["reasoning"] = ReactReasoning(self._config.reasoning)
+        self._components["reasoning"] = ReactReasoning(asdict(self._config.reasoning))
 
     def _initialize_skills(self) -> None:
         """Initialize default skills."""

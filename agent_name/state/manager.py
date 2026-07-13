@@ -5,13 +5,14 @@ This module provides centralized state management for the agent.
 """
 
 from typing import Dict, Any, Optional
+from dataclasses import asdict, is_dataclass
 import logging
 import json
 from pathlib import Path
 from datetime import datetime
 
 from .session import SessionState
-from .execution import ExecutionState
+from .execution_state import ExecutionState
 
 
 class StateManager:
@@ -28,7 +29,10 @@ class StateManager:
         Args:
             config: State configuration
         """
+        if config is not None and is_dataclass(config):
+            config = asdict(config)
         self.config = config or {}
+        config = self.config
         self._logger = logging.getLogger(f"{__name__}.{self.__class__.__name__}")
 
         self.session_state = SessionState()
