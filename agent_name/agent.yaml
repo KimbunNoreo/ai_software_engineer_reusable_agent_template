@@ -1,0 +1,225 @@
+# ==============================================================================
+# Agent Configuration - Single Source of Truth
+# ==============================================================================
+# This file is the authoritative configuration for the agent.
+# All other configuration is derived from this file.
+# ==============================================================================
+
+# ============================================================================
+# Agent Metadata
+# ============================================================================
+agent:
+  name: "BaseAgent"
+  version: "1.0.0"
+  description: "Base AI agent template for the multi-agent platform"
+  author: "AI Systems Team"
+  email: "ai-team@example.com"
+  repository: "https://github.com/example/agent-template"
+  license: "MIT"
+
+# ============================================================================
+# Capabilities
+# ============================================================================
+capabilities:
+  capabilities:
+    - "analysis"
+    - "reasoning"
+    - "execution"
+    - "validation"
+  max_tasks: 100
+  max_concurrent: 10
+  timeout_seconds: 30
+  retry_count: 3
+
+# ============================================================================
+# Permissions
+# ============================================================================
+permissions:
+  allowed_actions: []
+  allowed_skills: []
+  allowed_resources: []
+  require_confirmation: false
+  restricted_actions: []
+
+# ============================================================================
+# Controllers
+# ============================================================================
+controllers:
+  enabled:
+    - "interactive"
+    - "batch"
+  default: "interactive"
+  configs:
+    interactive:
+      mode: "interactive"
+      require_confirmation: false
+    batch:
+      mode: "batch"
+      batch_size: 10
+      parallel: true
+
+# ============================================================================
+# Reasoning
+# ============================================================================
+reasoning:
+  strategy: "react"  # react, cot, tot, reflection, plan_and_solve, self_ask
+  max_iterations: 10
+  max_tokens: 4096
+  temperature: 0.7
+  model: "gpt-4"
+  provider: "openai"
+  config:
+    api_version: "2024-02-15-preview"
+    deployment_name: "gpt-4"
+
+# ============================================================================
+# Skills
+# ============================================================================
+skills:
+  enabled:
+    - "analysis_skill"
+    - "reasoning_skill"
+  disabled: []
+  configs:
+    analysis_skill:
+      model: "gpt-4"
+      timeout: 10
+    reasoning_skill:
+      max_steps: 5
+
+# ============================================================================
+# Actions
+# ============================================================================
+actions:
+  enabled:
+    - "validate_input"
+    - "validate_output"
+    - "execute_skill"
+  disabled: []
+  configs:
+    validate_input:
+      strict_mode: true
+    validate_output:
+      strict_mode: true
+
+# ============================================================================
+# Validators
+# ============================================================================
+validators:
+  enabled:
+    - "input_validator"
+    - "output_validator"
+  strict_mode: true
+  configs:
+    input_validator:
+      schema: "schemas/input_schema.json"
+    output_validator:
+      schema: "schemas/output_schema.json"
+
+# ============================================================================
+# Prompts
+# ============================================================================
+prompts:
+  system_prompt: "prompts/system_prompt.txt"
+  task_prompt: "prompts/task_prompt.txt"
+  templates:
+    analysis: "prompts/templates/analysis.txt"
+    reasoning: "prompts/templates/reasoning.txt"
+  variables:
+    agent_name: "${agent.name}"
+    agent_version: "${agent.version}"
+    current_time: "${time.now}"
+
+# ============================================================================
+# Memory
+# ============================================================================
+memory:
+  enabled: true
+  max_entries: 10000
+  ttl_seconds: 3600
+  persistent: false
+  storage_path: "runtime/memory/"
+
+# ============================================================================
+# State
+# ============================================================================
+state:
+  persistent: false
+  storage_path: "runtime/state/"
+  snapshot_interval: 10
+
+# ============================================================================
+# Hooks
+# ============================================================================
+hooks:
+  enabled:
+    - "before_execute"
+    - "after_execute"
+    - "on_error"
+  configs:
+    before_execute:
+      logging: true
+    after_execute:
+      logging: true
+      metrics: true
+    on_error:
+      logging: true
+      retry: true
+
+# ============================================================================
+# Events
+# ============================================================================
+events:
+  enabled: true
+  publish_to:
+    - "event_bus"
+    - "logger"
+  subscribe_to:
+    - "agent_events"
+
+# ============================================================================
+# Metrics
+# ============================================================================
+metrics:
+  enabled: true
+  collect_interval: 60
+  export_to: "metrics/export.json"
+  configs:
+    performance:
+      collect: true
+    usage:
+      collect: true
+
+# ============================================================================
+# Logging
+# ============================================================================
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/agent.log"
+  console: true
+
+# ============================================================================
+# Resources
+# ============================================================================
+resources:
+  limits:
+    max_memory_mb: 1024
+    max_cpu_percent: 80
+    max_disk_mb: 5120
+  paths:
+    templates: "resources/templates/"
+    examples: "resources/examples/"
+    schemas: "schemas/"
+
+# ============================================================================
+# Runtime
+# ============================================================================
+runtime:
+  environment: "development"  # development, staging, production
+  debug: false
+  profiling: false
+  config:
+    enable_gc: true
+    enable_metrics: true
+    enable_tracing: false

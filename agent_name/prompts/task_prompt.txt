@@ -1,0 +1,24 @@
+# Task Context
+Task: {{task_description}}
+
+Current State: {{current_state}}
+Available Skills: {{available_skills}}
+Available Actions: {{available_actions}}
+
+## Requirements
+{{requirements}}
+
+## Context
+{{context}}
+
+## Instructions
+{{instructions}}
+
+## Expected Output
+{{expected_output}}
+
+## Constraints
+{{constraints}}
+
+## Success Criteria
+{{success_criteria}}

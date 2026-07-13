@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Agent Input Schema",
+  "description": "Schema for validating agent inputs",
+  "type": "object",
+  "required": ["task"],
+  "properties": {
+    "task": {
+      "type": "string",
+      "description": "The main task description",
+      "minLength": 1,
+      "maxLength": 10000
+    },
+    "requirements": {
+      "type": "array",
+      "description": "List of requirements",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0,
+      "maxItems": 100
+    },
+    "context": {
+      "type": "object",
+      "description": "Additional context",
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "array",
+      "description": "List of constraints",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0,
+      "maxItems": 50
+    },
+    "priority": {
+      "type": "string",
+      "description": "Task priority",
+      "enum": ["low", "normal", "high", "critical"],
+      "default": "normal"
+    },
+    "timeout": {
+      "type": "integer",
+      "description": "Task timeout in seconds",
+      "minimum": 1,
+      "maximum": 3600
+    }
+  }
+}
